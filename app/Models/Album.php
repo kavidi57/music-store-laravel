@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Album extends Model
 {
     use HasFactory;
-    protected $fillable = ['artist_id', 'title', 'price', 'cover_image', 'release_date'];
+    protected $fillable = ['artist_id', 'title', 'price', 'cover_image', 'release_date', 'description'];
 
     public function artist()
     {

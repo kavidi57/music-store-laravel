@@ -3,7 +3,16 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-// Public Routes
+// Public API Routes
+Route::get('/albums', [\App\Http\Controllers\Api\AlbumController::class, 'index']);
+Route::get('/albums/{album}', [\App\Http\Controllers\Api\AlbumController::class, 'show']);
+
+Route::get('/artists', [\App\Http\Controllers\Api\ArtistController::class, 'index']);
+Route::get('/artists/{artist}', [\App\Http\Controllers\Api\ArtistController::class, 'show']);
+
+Route::get('/genres', [\App\Http\Controllers\Api\GenreController::class, 'index']);
+Route::get('/genres/{genre}', [\App\Http\Controllers\Api\GenreController::class, 'show']);
+
 Route::post('/login', [\App\Http\Controllers\Api\ApiAuthController::class, 'login']);
 
 // Protected User Routes
@@ -13,8 +22,8 @@ Route::middleware(['auth:sanctum'])->group(function () {
         return $request->user();
     });
 
-    // Checkout API (if separated from web)
-    Route::post('/checkout', [\App\Http\Controllers\Customer\CheckoutController::class, 'store']);
+    // Order API
+    Route::post('/orders', [\App\Http\Controllers\Api\OrderController::class, 'store']);
 });
 
 // Protected Admin Routes
