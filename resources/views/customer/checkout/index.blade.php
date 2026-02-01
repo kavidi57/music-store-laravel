@@ -16,31 +16,37 @@
                     <div class="mb-4">
                         <label class="block text-gray-300 mb-2">Recipient Name</label>
                         <input type="text" name="recipient_name" value="{{ Auth::user()->name }}" class="w-full bg-gray-700 border border-gray-600 text-white rounded px-3 py-2 focus:outline-none focus:border-blue-500" required>
+                        @error('recipient_name') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                     </div>
 
                     <div class="mb-4">
                         <label class="block text-gray-300 mb-2">Phone Number</label>
                         <input type="text" name="phone_number" class="w-full bg-gray-700 border border-gray-600 text-white rounded px-3 py-2 focus:outline-none focus:border-blue-500" required>
+                        @error('phone_number') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                     </div>
 
                     <div class="mb-4">
                         <label class="block text-gray-300 mb-2">Address Line 1</label>
                         <input type="text" name="address_line1" placeholder="Street address, P.O. box, etc." class="w-full bg-gray-700 border border-gray-600 text-white rounded px-3 py-2 focus:outline-none focus:border-blue-500" required>
+                        @error('address_line1') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                     </div>
 
                     <div class="mb-4">
                         <label class="block text-gray-300 mb-2">Address Line 2 (Optional)</label>
                         <input type="text" name="address_line2" placeholder="Apartment, suite, unit, etc." class="w-full bg-gray-700 border border-gray-600 text-white rounded px-3 py-2 focus:outline-none focus:border-blue-500">
+                        @error('address_line2') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                     </div>
 
                     <div class="grid grid-cols-2 gap-4">
                         <div class="mb-4">
                             <label class="block text-gray-300 mb-2">City</label>
                             <input type="text" name="city" class="w-full bg-gray-700 border border-gray-600 text-white rounded px-3 py-2 focus:outline-none focus:border-blue-500" required>
+                            @error('city') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                         </div>
                         <div class="mb-4">
                             <label class="block text-gray-300 mb-2">Postal Code</label>
                             <input type="text" name="postal_code" class="w-full bg-gray-700 border border-gray-600 text-white rounded px-3 py-2 focus:outline-none focus:border-blue-500" required>
+                            @error('postal_code') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                         </div>
                     </div>
                 </div>

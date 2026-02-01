@@ -11,6 +11,17 @@ Route::get('/', function () {
 Route::get('/login', \App\Livewire\UserLogin::class)->name('login');
 Route::get('/admin/login', \App\Livewire\AdminLogin::class)->name('admin.login');
 
+// Override Registration Route (Redirect to login instead of dashboard)
+Route::post('/register', [\App\Http\Controllers\Auth\RegistrationController::class, 'store']);
+
+// Generic Dashboard Redirect
+Route::middleware(['auth'])->get('/dashboard', function () {
+    if (auth()->user()->role_id == 1) { // Assuming 1 is Admin
+        return redirect()->route('admin.dashboard');
+    }
+    return redirect()->route('customer.dashboard');
+})->name('dashboard');
+
 // Auth routes are handled by Jetstream/Fortify (but we are overriding login)
 
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {

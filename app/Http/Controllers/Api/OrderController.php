@@ -24,8 +24,8 @@ class OrderController extends Controller
             'recipient_name' => 'required|string',
             'address_line1' => 'required|string',
             'city' => 'required|string',
-            'postal_code' => 'required|string',
-            'phone_number' => 'required|string',
+            'postal_code' => 'required|numeric|digits_between:4,10',
+            'phone_number' => 'required|numeric|digits_between:10,15',
         ]);
 
         if ($validator->fails()) {

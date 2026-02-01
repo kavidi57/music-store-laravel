@@ -28,12 +28,11 @@ class CheckoutController extends Controller
     {
         $request->validate([
             'recipient_name' => 'required|string|max:255',
-            'phone_number' => ['required', 'string', 'regex:/^[0-9+\(\) -]{10,20}$/'],
-            'address_line1' => 'required|string|min:10|max:255',
+            'phone_number' => 'required|numeric|digits_between:10,15',
+            'address_line1' => 'required|string|max:255',
             'city' => 'required|string|max:255',
-            'postal_code' => 'required|string|max:20',
+            'postal_code' => 'required|numeric|digits_between:4,10',
             'payment_method' => 'required|in:credit_card,paypal,bank_transfer',
-            'card_number' => 'required_if:payment_method,credit_card|nullable|numeric|digits:16',
         ]);
 
         $user = Auth::user();
@@ -55,6 +54,8 @@ class CheckoutController extends Controller
                     'user_id' => $user->id,
                     'total' => $total,
                     'status' => 'pending',
+                    'payment_status' => 'paid', // Assuming web checkout only proceeds if payment is successful (simulated)
+                    'payment_method' => $request->payment_method,
                 ]);
 
                 // Create Order Items
