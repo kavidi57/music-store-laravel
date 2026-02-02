@@ -27,6 +27,7 @@ Route::middleware(['auth:sanctum'])->group(function () {
 });
 
 // Protected Admin Routes
+// Admin API routes
 Route::middleware(['auth:sanctum', 'role:admin'])->prefix('admin')->group(function () {
     Route::apiResource('users', \App\Http\Controllers\Admin\UserController::class);
     Route::apiResource('orders', \App\Http\Controllers\Admin\OrderController::class);

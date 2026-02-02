@@ -24,6 +24,7 @@ Route::middleware(['auth'])->get('/dashboard', function () {
 
 // Auth routes are handled by Jetstream/Fortify (but we are overriding login)
 
+// Admin routes
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', function () {
         return view('admin.dashboard');
@@ -36,6 +37,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::resource('orders', \App\Http\Controllers\Admin\OrderController::class)->only(['index', 'show', 'update', 'destroy']);
 });
 
+// Customer routes
 Route::middleware(['auth', 'role:customer'])->name('customer.')->group(function () {
     Route::get('/home', [\App\Http\Controllers\Customer\HomeController::class, 'index'])->name('dashboard');
     

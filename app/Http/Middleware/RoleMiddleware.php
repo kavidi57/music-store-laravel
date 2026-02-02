@@ -18,11 +18,12 @@ class RoleMiddleware
         $userRole = strtolower($request->user()->role->name);
         $requiredRole = strtolower($role);
 
-        // Allow 'admin' to access 'customer' routes
+        // Admins can access customer pages
         if ($requiredRole === 'customer' && $userRole === 'admin') {
             return $next($request);
         }
 
+        // Check if user has the correct role
         if ($userRole !== $requiredRole) {
             abort(403, 'Unauthorized');
         }
